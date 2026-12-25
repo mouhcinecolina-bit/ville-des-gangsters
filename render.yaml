@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ville-des-gangsters-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ville-des-gangsters-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: TOKEN_MINUTES
+        value: "60"
+databases:
+  - name: ville-des-gangsters-db
+    plan: free
+    databaseName: gangsters
+    user: gangsters_user
